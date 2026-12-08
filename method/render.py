@@ -35,7 +35,7 @@ class render(Method):
 
     def get_captcha_text(self):
         old = Application.get_session().get('captcha_solved')
-        return old or ''.join(random.choices("ABCDEFGHIJKLMNOPQRSTUVWXYZ", k=5))
+        return old or Random.readable_code(5)
 
     def execute(self):
         width = self.param_value('width')
